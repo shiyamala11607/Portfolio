@@ -1,23 +1,16 @@
-# Professional Resume & Portfolio
+# SHIYAMALA V — Professional Resume & Digital Portfolio
 
-An interactive, print-ready personal portfolio and resume website built with **React 19**, **TypeScript**, and **Vite**. Designed for recruiters, hiring managers, and engineering teams, it presents your career history, selected project case studies, technical competencies, and credentials in a clean web layout that exports directly to an executive PDF resume.
+An interactive, print-ready resume and portfolio website built with **React 19**, **TypeScript**, and **Vite**, modeled after Shiyamala V's executive resume layout with built-in image insertion and PDF export.
 
 ## Key Features
 
-- **Single-File Resume Configuration**: Update your name, contact links, summary, experience, projects, skills, education, and certifications in [`src/data/profile.ts`](src/data/profile.ts).
-- **Print-to-PDF Resume Export**: Dedicated `@media print` styling reformats the page into a clean, ATS-friendly resume with a formal contact header and hides web-only controls.
-- **Light & Dark Themes**: Persisted theme switcher (`localStorage`) respecting system `prefers-color-scheme`.
-- **Interactive Project Filtering**: Filter featured projects and case studies by category (`All`, `Full-Stack`, `Systems`, `AI & Tooling`).
-- **Recruiter-Friendly Actions**: One-click email copy, direct `mailto:` contact card, and quick links to LinkedIn and GitHub.
-
-## Sections Included
-
-- **Hero & Executive Summary**: Availability status, role title, location, contact links, summary, and key career metrics.
-- **Professional Experience**: Chronological timeline with roles, companies, impact bullets, and tech stacks.
-- **Featured Projects**: Filterable case studies highlighting role, problem/solution, measurable outcomes, and live/repository links.
-- **Core Skills & Competencies**: Grouped technical stack across languages, frontend, backend/data, and cloud/observability.
-- **Education & Certifications**: Academic background and industry credentials.
-- **Contact**: Direct call-to-action with email copy and PDF print trigger.
+- **Resume-Matched Layout**: Features Professional Summary, Education, Technical Skills, Academic Project (ANOVA Plant Growth Analysis), Website, Extracurricular Involvement, Core Competencies, Languages, and Certificates.
+- **Image Inserting Option**:
+  - **Profile Photo Uploader**: Click or drag-and-drop a portrait photo directly into the header frame (resized automatically and saved in `localStorage`, with change/remove controls and print support).
+  - **Project & Certificate Images Gallery**: Insert multiple screenshots, ANOVA charts, or certificate photos with editable captions.
+- **Print-to-PDF Resume Export**: Dedicated `@media print` stylesheet formats the page into a crisp, ATS-friendly navy-and-white resume PDF while hiding web-only controls.
+- **Light & Dark Modes**: Theme toggle persisted in `localStorage`.
+- **Single-File Data Configuration**: Update any resume content in [`src/data/profile.ts`](src/data/profile.ts).
 
 ## Project Structure
 
@@ -29,22 +22,20 @@ An interactive, print-ready personal portfolio and resume website built with **R
     ├── App.css
     ├── index.css
     ├── data/
-    │   └── profile.ts              # Central resume & portfolio data
+    │   └── profile.ts              # Resume & portfolio content for Shiyamala V
+    ├── utils/
+    │   └── imageStorage.ts         # Client-side image resize & Data URL helper
     └── components/
         ├── Navbar.tsx              # Navigation, theme toggle & PDF trigger
-        ├── Hero.tsx                # Profile header, summary & key metrics
-        ├── ExperienceSection.tsx   # Career timeline
-        ├── ProjectsSection.tsx     # Filterable project case studies
-        ├── SkillsSection.tsx       # Technical skill groups
-        ├── EducationSection.tsx    # Degrees & certifications
-        ├── ContactSection.tsx      # Contact CTA card
+        ├── Hero.tsx                # Header, contact bar, summary & profile photo uploader
+        ├── EducationSection.tsx    # Degree, 12th, and 10th academic history
+        ├── SkillsSection.tsx       # Programming, web, database, and tool skills
+        ├── ProjectsSection.tsx     # Academic Project & Website sections
+        ├── InvolvementSection.tsx  # Extracurriculars, competencies, languages & certificates
+        ├── ShowcaseSection.tsx     # Project & certificate image inserting gallery
+        ├── ContactSection.tsx      # Direct contact & PDF action card
         └── Icons.tsx               # Inline SVG icons
 ```
-
-## Customizing Your Profile
-
-1. Edit [`src/data/profile.ts`](src/data/profile.ts) (`profileData`) with your personal details, experience, projects, skills, education, and certifications.
-2. Update the page `<title>` and `<meta name="description">` in [`index.html`](index.html).
 
 ## Getting Started
 

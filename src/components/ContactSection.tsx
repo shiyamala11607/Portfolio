@@ -2,9 +2,9 @@ import type { ContactLinks } from '../data/profile'
 import {
   CheckIcon,
   CopyIcon,
-  GitHubIcon,
   LinkedInIcon,
   MailIcon,
+  PhoneIcon,
   PrinterIcon,
 } from './Icons'
 
@@ -25,20 +25,20 @@ export function ContactSection({
 }: ContactSectionProps) {
   return (
     <section id="contact" className="section no-print">
-      <div className="contact-card card">
-        <div className="contact-copy">
-          <span className="section-kicker">Get in Touch</span>
-          <h2 className="contact-heading">Interested in working together?</h2>
+      <div className="contact-banner">
+        <div className="contact-banner-copy">
+          <span className="section-kicker contact-kicker">Get In Touch</span>
+          <h2 className="contact-heading">Let&apos;s build something impactful together</h2>
           <p className="contact-subtext">
-            I&apos;m currently open to senior full-stack, platform, and technical leadership roles.
-            Reach out directly via email or download a print-ready PDF copy of my resume.
+            {name} is actively seeking Software Engineer and entry-level developer roles in{' '}
+            {contact.location} or remote teams.
           </p>
         </div>
 
         <div className="contact-actions">
           <a href={`mailto:${contact.email}`} className="btn btn-primary">
             <MailIcon className="icon-sm" />
-            <span>Email {name.split(' ')[0]}</span>
+            <span>Send Email</span>
           </a>
 
           <button type="button" className="btn btn-secondary" onClick={onCopyEmail}>
@@ -55,31 +55,25 @@ export function ContactSection({
             )}
           </button>
 
+          <a href={`tel:${contact.phone}`} className="btn btn-ghost">
+            <PhoneIcon className="icon-sm" />
+            <span>{contact.phone}</span>
+          </a>
+
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-ghost"
+          >
+            <LinkedInIcon className="icon-sm" />
+            <span>LinkedIn</span>
+          </a>
+
           <button type="button" className="btn btn-ghost" onClick={onPrint}>
             <PrinterIcon className="icon-sm" />
-            <span>Print PDF</span>
+            <span>Resume PDF</span>
           </button>
-
-          <div className="contact-socials">
-            <a
-              href={contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-ghost btn-sm"
-            >
-              <LinkedInIcon className="icon-sm" />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-ghost btn-sm"
-            >
-              <GitHubIcon className="icon-sm" />
-              <span>GitHub</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>

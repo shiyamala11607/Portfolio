@@ -10,10 +10,11 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
   { href: '#education', label: 'Education' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#achievements', label: 'Achievements' },
+  { href: '#gallery', label: 'Gallery' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -27,7 +28,7 @@ export function Navbar({
   return (
     <header className="navbar no-print">
       <div className="navbar-inner container">
-        <a href="#about" className="brand" aria-label={`${name} home`}>
+        <a href="#about" className="brand" aria-label={`${name} portfolio home`}>
           <span className="brand-monogram">{initials}</span>
           <span className="brand-name">{name}</span>
         </a>
