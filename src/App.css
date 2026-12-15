@@ -1,3 +1,17 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
 .page-shell {
   position: relative;
   min-height: 100svh;
@@ -28,13 +42,13 @@
 .container {
   width: 100%;
   max-width: 100%;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
 }
 
 .main-content {
   flex: 1;
-  padding-bottom: 72px;
+  padding-bottom: 0;
 }
 
 /* Icons */
