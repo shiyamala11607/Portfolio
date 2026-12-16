@@ -10,14 +10,14 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     <section id="projects" className="section">
       <div className="section-header">
         <span className="section-kicker">Featured Work</span>
-        <h2 className="section-title">Academic Project &amp; Website</h2>
+        <h2 className="section-title">Academic Projects &amp; Website</h2>
       </div>
 
       <div className="projects-showcase-grid">
         {projects.map((project, index) => (
           <article
             key={project.id}
-            className={`surface-card project-showcase-card ${index === 0 ? 'project-featured' : ''}`}
+            className={`surface-card project-showcase-card ${index === 0 ? 'project-featured' : ''} ${project.sectionLabel === 'Website' ? 'project-card-wide' : ''}`}
           >
             <div className="project-card-top">
               <span className="project-kind-pill">

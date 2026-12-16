@@ -72,7 +72,7 @@ export const profileData: ProfileData = {
   headline: 'Final-Year B.Sc. Computer Science Student • Aspiring Software Engineer',
   availability: 'Seeking Software Engineer / Entry-Level Developer Roles',
   summary:
-    "Final-year B.Sc. Computer Science student with a strong foundation in programming (Python, Java, C) and web technologies (HTML, JavaScript), along with database knowledge in MySQL. Hands-on experience applying statistical methods to real-world data through academic research. Active member of the college's technical club with strong problem-solving, teamwork, and communication skills. Seeking a Software Engineer role to apply technical and analytical skills in a professional environment.",
+    'Final-year B.Sc. Computer Science student with a strong foundation in Python, Java, C, HTML, JavaScript and MySQL. Experienced in applying statistical methods to academic research and building practical web and computer-vision projects. Active technical-club member with problem-solving, teamwork and communication skills. Seeking an entry-level Software Engineer role.',
   contact: {
     location: 'Chennai, Tamil Nadu',
     phone: '7358370599',
@@ -85,7 +85,7 @@ export const profileData: ProfileData = {
       id: 'edu-bsc',
       level: 'B.Sc. Computer Science',
       institution: 'Prince Shri Venkateshwara Arts and Science College',
-      period: '2024 - 2027 (Expected)',
+      period: '2024–2027 (Expected)',
       score: 'CGPA: 87.2%',
       isPrimary: true,
     },
@@ -93,13 +93,13 @@ export const profileData: ProfileData = {
       id: 'edu-12',
       level: 'Higher Secondary (12th)',
       institution: 'Jans Matriculation Higher Secondary School',
-      score: 'Score: 404/600 (67.3%)',
+      score: '67.3%',
     },
     {
       id: 'edu-10',
       level: 'Secondary (10th)',
       institution: 'Jans Matriculation Higher Secondary School',
-      score: 'Score: 412/500 (82.4%)',
+      score: '82.4%',
     },
   ],
   skills: [
@@ -125,16 +125,28 @@ export const profileData: ProfileData = {
       id: 'proj-anova',
       sectionLabel: 'Academic Project',
       title: 'Statistical Analysis of Plant Growth Using ANOVA',
-      subtitle: 'Academic Research Project | Statistics',
+      subtitle: 'Academic Research | Statistics',
       highlights: [
-        'Designed and conducted a 3-day comparative experiment measuring growth parameters (leaf count, height) across three spinach varieties under different manure treatments.',
-        'Collected and organized quantitative data across multiple variables (spinach type, manure type, time) for statistical analysis.',
-        'Applied one-way and factorial ANOVA techniques using Python scripts and SPSS to test for statistically significant differences in plant growth between treatment groups.',
-        'Used MS Excel for data organization, summary statistics, and result visualization.',
-        'Interpreted statistical output to draw conclusions on the effect of manure type on plant growth, strengthening data analysis and research documentation skills.',
-        'Created a digital portfolio website using Front end development with language of HTML, CSS, Javascript.',
+        'Designed and conducted a 3-day comparative experiment measuring leaf count and height across three spinach varieties under different manure treatments.',
+        'Collected and organized quantitative data across spinach type, manure type and time for statistical analysis.',
+        'Applied one-way and factorial ANOVA using Python scripts and SPSS to test for significant differences between treatment groups.',
+        'Used MS Excel for data organization, summary statistics and visualization; interpreted results on the effect of manure type on plant growth.',
       ],
       technologies: ['Python', 'SPSS', 'MS Excel', 'ANOVA', 'Statistics'],
+    },
+    {
+      id: 'proj-alert',
+      sectionLabel: 'Academic Project',
+      title: 'AI-Based Detection and Automatic Alert System',
+      subtitle: 'Computer Vision | Security Prototype',
+      highlights: [
+        'Developed a webcam-based security prototype to identify potentially unattended bags in monitored public areas.',
+        'Used Python to coordinate the program, OpenCV to capture and process video frames, and an Ultralytics YOLO model to detect supported object classes.',
+        'Implemented object tracking and state management to follow detected objects and record their positions and stationary duration.',
+        'When a bag remains stationary for a configured waiting period and no person is considered nearby by the program logic, the system displays an on-screen warning and attempts an audible alert using Windows winsound.',
+        'The terminal screenshot confirms “ALERT: Possible unattended object!” Audible output and end-to-end detection performance still require verification on the target laptop. The prototype supports operator attention only; it does not determine danger or replace human judgement and established emergency procedures.',
+      ],
+      technologies: ['Python', 'OpenCV', 'Ultralytics YOLO', 'Object Tracking', 'winsound'],
     },
     {
       id: 'proj-website',
@@ -142,7 +154,7 @@ export const profileData: ProfileData = {
       title: 'Digital Portfolio Website',
       subtitle: 'Front-End Web Development',
       highlights: [
-        'Created a digital portfolio website using Front end development with language of HTML, CSS, Javascript.',
+        'Created a digital portfolio website using front-end development with HTML, CSS and JavaScript.',
       ],
       technologies: ['HTML', 'CSS', 'JavaScript'],
     },
@@ -153,13 +165,13 @@ export const profileData: ProfileData = {
       role: 'Member, CS-Tekne Club',
       organization: 'Prince Shri Venkateshwara Arts and Science College',
       description:
-        'Active member of the departmental technical club, participating in tech events and peer learning activities that strengthened collaboration and communication skills.',
+        'Participated in departmental technical events and peer-learning activities, strengthening collaboration and communication skills.',
     },
     {
       id: 'extra-sports',
       role: 'Kho Kho Player',
       description:
-        'Represented the college in inter-college sports events and developed teamwork, discipline and leadership skills through regular practice and participation.',
+        'Represented the college in inter-college sports events and developed teamwork, discipline and leadership through regular practice and participation.',
     },
   ],
   competencies: [
@@ -187,6 +199,14 @@ export const profileData: ProfileData = {
     {
       id: 'cert-paper',
       title: 'Participation certificate in paper presentation events',
+    },
+    {
+      id: 'cert-cyber',
+      title: 'Cyber Job Simulation',
+    },
+    {
+      id: 'cert-ai-workplace',
+      title: 'Using AI in the Workplace Job Simulation',
     },
   ],
 }
