@@ -1,57 +1,60 @@
 # SHIYAMALA V — Professional Resume & Digital Portfolio
 
-An interactive, print-ready resume and portfolio website built with **React 19**, **TypeScript**, and **Vite**, modeled after Shiyamala V's executive resume layout with built-in image insertion and PDF export.
-
-## Key Features
-
-- **Resume-Matched Layout**: Features Professional Summary, Education, Technical Skills, Academic Project (ANOVA Plant Growth Analysis), Website, Extracurricular Involvement, Core Competencies, Languages, and Certificates.
-- **Image Inserting Option**:
-  - **Profile Photo Uploader**: Click or drag-and-drop a portrait photo directly into the header frame (resized automatically and saved in `localStorage`, with change/remove controls and print support).
-  - **Project & Certificate Images Gallery**: Insert multiple screenshots, ANOVA charts, or certificate photos with editable captions.
-- **Print-to-PDF Resume Export**: Dedicated `@media print` stylesheet formats the page into a crisp, ATS-friendly navy-and-white resume PDF while hiding web-only controls.
-- **Light & Dark Modes**: Theme toggle persisted in `localStorage`.
-- **Single-File Data Configuration**: Update any resume content in [`src/data/profile.ts`](src/data/profile.ts).
+An interactive, print-ready resume and portfolio application separated into dedicated **`frontend/`** and **`backend/`** folders for clear organization.
 
 ## Project Structure
 
 ```text
-├── index.html
-├── package.json
-└── src/
-    ├── App.tsx
-    ├── App.css
-    ├── index.css
-    ├── data/
-    │   └── profile.ts              # Resume & portfolio content for Shiyamala V
-    ├── utils/
-    │   └── imageStorage.ts         # Client-side image resize & Data URL helper
-    └── components/
-        ├── Navbar.tsx              # Navigation, theme toggle & PDF trigger
-        ├── Hero.tsx                # Header, contact bar, summary & profile photo uploader
-        ├── EducationSection.tsx    # Degree, 12th, and 10th academic history
-        ├── SkillsSection.tsx       # Programming, web, database, and tool skills
-        ├── ProjectsSection.tsx     # Academic Project & Website sections
-        ├── InvolvementSection.tsx  # Extracurriculars, competencies, languages & certificates
-        ├── ShowcaseSection.tsx     # Project & certificate image inserting gallery
-        ├── ContactSection.tsx      # Direct contact & PDF action card
-        └── Icons.tsx               # Inline SVG icons
+portfolio/
+├── package.json                  # Workspace scripts to run frontend + backend together
+├── scripts/
+│   └── dev.mjs                   # Starts both backend and frontend dev servers
+├── frontend/                     # React 19 + TypeScript + Vite UI
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.ts            # Proxies /api requests to backend (port 5000)
+│   └── src/
+│       ├── api/portfolioApi.ts   # API client with graceful offline fallback
+│       ├── components/           # Resume & portfolio UI sections
+│       ├── data/profile.ts       # Fallback resume data & TypeScript interfaces
+│       ├── utils/imageStorage.ts # Client-side image resize & Data URL helper
+│       ├── App.tsx
+│       └── App.css
+└── backend/                      # Node.js REST API & JSON storage
+    ├── package.json
+    ├── server.js                 # HTTP API server (default port 5000)
+    ├── routes/api.js             # /api/health, /api/profile, /api/photo, /api/gallery
+    ├── utils/store.js            # File-based JSON persistence
+    └── data/
+        └── profile.json          # Resume & portfolio data served by the API
 ```
 
 ## Getting Started
 
-```bash
-# Install dependencies
-npm install
+Run from `d:\Portfolio\portfolio`:
 
-# Start the local development server
+```powershell
+# Install frontend dependencies (if needed)
+npm run install:frontend
+
+# Run BOTH frontend (http://localhost:5173) and backend (http://localhost:5000)
 npm run dev
 
-# Run linter (oxlint)
+# Or run each folder separately:
+npm run dev:backend
+npm run dev:frontend
+
+# Lint frontend & syntax-check backend
 npm run lint
 
-# Type-check and build for production
+# Build frontend for production (outputs to frontend/dist)
 npm run build
-
-# Preview the production build locally
-npm run preview
 ```
+
+## Backend API Endpoints
+
+- `GET /api/health` — Backend health check
+- `GET /api/profile` — Returns resume/profile JSON
+- `GET /api/photo` / `PUT /api/photo` — Get or update the uploaded profile photo
+- `GET /api/gallery` / `POST /api/gallery` — List or add project/certificate gallery images
+- `PATCH /api/gallery/:id` / `DELETE /api/gallery/:id` — Update caption or delete a gallery image

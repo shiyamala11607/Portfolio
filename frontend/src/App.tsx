@@ -1,4 +1,13 @@
 import { useEffect, useState } from 'react'
+import {
+  addGalleryImages,
+  deleteGalleryImage,
+  fetchGalleryImages,
+  fetchProfile,
+  fetchStoredPhoto,
+  saveStoredPhoto,
+  updateGalleryCaption,
+} from './api/portfolioApi'
 import { ContactSection } from './components/ContactSection'
 import { EducationSection } from './components/EducationSection'
 import { Hero } from './components/Hero'
@@ -7,7 +16,7 @@ import { Navbar } from './components/Navbar'
 import { ProjectsSection } from './components/ProjectsSection'
 import { ShowcaseSection, type GalleryImage } from './components/ShowcaseSection'
 import { SkillsSection } from './components/SkillsSection'
-import { profileData } from './data/profile'
+import { profileData, type ProfileData } from './data/profile'
 import './App.css'
 
 type Theme = 'light' | 'dark'
@@ -42,6 +51,7 @@ function getInitialGallery(): GalleryImage[] {
 
 function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const [profile, setProfile] = useState<ProfileData>(profileData)
   const [profilePhoto, setProfilePhoto] = useState<string | null>(getInitialPhoto)
   const [galleryImages, setGalleryImages] = useState<GalleryImage[]>(getInitialGallery)
   const [copiedEmail, setCopiedEmail] = useState(false)
@@ -50,6 +60,35 @@ function App() {
     document.documentElement.setAttribute('data-theme', theme)
     window.localStorage.setItem('portfolio-theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    let active = true
+
+    async function loadFromBackend() {
+      try {
+        const [remoteProfile, remotePhoto, remoteGallery] = await Promise.all([
+          fetchProfile(),
+          fetchStoredPhoto(),
+          fetchGalleryImages(),
+        ])
+        if (!active) return
+        setProfile(remoteProfile)
+        if (remotePhoto.photo !== null) {
+          setProfilePhoto(remotePhoto.photo)
+        }
+        if (remoteGallery.images.length > 0) {
+          setGalleryImages(remoteGallery.images)
+        }
+      } catch {
+        // Backend is optional; fall back to bundled profileData and localStorage.
+      }
+    }
+
+    void loadFromBackend()
+    return () => {
+      active = false
+    }
+  }, [])
 
   const handlePhotoChange = (dataUrl: string | null) => {
     setProfilePhoto(dataUrl)
@@ -62,6 +101,9 @@ function App() {
     } catch {
       // Ignore storage quota errors; photo remains active in current session.
     }
+    void saveStoredPhoto(dataUrl).catch(() => {
+      // Keep local state if backend is offline.
+    })
   }
 
   const persistGallery = (next: GalleryImage[]) => {
@@ -75,16 +117,25 @@ function App() {
 
   const handleAddGalleryImages = (newImages: GalleryImage[]) => {
     persistGallery([...galleryImages, ...newImages])
+    void addGalleryImages(newImages).catch(() => {
+      // Keep local state if backend is offline.
+    })
   }
 
   const handleUpdateCaption = (id: string, caption: string) => {
     persistGallery(
       galleryImages.map((img) => (img.id === id ? { ...img, caption } : img)),
     )
+    void updateGalleryCaption(id, caption).catch(() => {
+      // Keep local state if backend is offline.
+    })
   }
 
   const handleRemoveGalleryImage = (id: string) => {
     persistGallery(galleryImages.filter((img) => img.id !== id))
+    void deleteGalleryImage(id).catch(() => {
+      // Keep local state if backend is offline.
+    })
   }
 
   const handleToggleTheme = () => {
@@ -93,11 +144,11 @@ function App() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(profileData.contact.email)
+      await navigator.clipboard.writeText(profile.contact.email)
       setCopiedEmail(true)
       window.setTimeout(() => setCopiedEmail(false), 2200)
     } catch {
-      window.location.href = `mailto:${profileData.contact.email}`
+      window.location.href = `mailto:${profile.contact.email}`
     }
   }
 
@@ -110,8 +161,8 @@ function App() {
       <div className="ambient-backdrop no-print" aria-hidden="true" />
 
       <Navbar
-        initials={profileData.initials}
-        name={profileData.name}
+        initials={profile.initials}
+        name={profile.name}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onPrint={handlePrint}
@@ -119,7 +170,7 @@ function App() {
 
       <main className="container main-content">
         <Hero
-          profile={profileData}
+          profile={profile}
           profilePhoto={profilePhoto}
           onPhotoChange={handlePhotoChange}
           copiedEmail={copiedEmail}
@@ -127,19 +178,19 @@ function App() {
           onPrint={handlePrint}
         />
 
-        <EducationSection education={profileData.education} />
+        <EducationSection education={profile.education} />
 
         <SkillsSection
-          skills={profileData.skills}
-          competencies={profileData.competencies}
-          languages={profileData.languages}
+          skills={profile.skills}
+          competencies={profile.competencies}
+          languages={profile.languages}
         />
 
-        <ProjectsSection projects={profileData.projects} />
+        <ProjectsSection projects={profile.projects} />
 
         <InvolvementSection
-          extracurricular={profileData.extracurricular}
-          certificates={profileData.certificates}
+          extracurricular={profile.extracurricular}
+          certificates={profile.certificates}
         />
 
         <ShowcaseSection
@@ -150,8 +201,8 @@ function App() {
         />
 
         <ContactSection
-          name={profileData.name}
-          contact={profileData.contact}
+          name={profile.name}
+          contact={profile.contact}
           copiedEmail={copiedEmail}
           onCopyEmail={handleCopyEmail}
           onPrint={handlePrint}
@@ -161,7 +212,7 @@ function App() {
       <footer className="footer no-print">
         <div className="container footer-inner">
           <p>
-            © {CURRENT_YEAR} {profileData.name} • B.Sc. Computer Science Portfolio
+            © {CURRENT_YEAR} {profile.name} • B.Sc. Computer Science Portfolio
           </p>
           <p className="footer-note">
             Built with React &amp; TypeScript • Print-Ready Resume
